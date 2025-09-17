@@ -1,11 +1,14 @@
-import {Word, Category} from "@/src/models/models";
-import {addWord, addCategory, loadData} from "@/src/services/services";
+import { Category} from "@/src/models/models";
+import {addWord, addCategory} from "@/src/services/services";
 import {useEffect, useState} from "react";
 import {getCategories} from "@/src/services/services";
 import {Pressable, TextInput, Text, StyleSheet, FlatList, Modal} from "react-native";
 
+type Props = {
+    onItemAdded: () => void;
+}
 
-export default function AddItemModal() {
+export default function AddItemModal({ onItemAdded } :Props) {
     const [name, setName] = useState('');
     const [word, setWord] = useState('');
     const [translation, setTranslation] = useState('');
@@ -29,6 +32,7 @@ export default function AddItemModal() {
         await addCategory(name);
         setName('')
         await loadCategories()
+        onItemAdded();
     }
 
     async function handleAddWord() {
@@ -36,6 +40,7 @@ export default function AddItemModal() {
         await addWord(word, translation, selectedCat);
         setWord('');
         setTranslation('');
+        onItemAdded();
     }
 
     return (

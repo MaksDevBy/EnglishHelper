@@ -14,13 +14,16 @@ export default function Index() {
     const [modalVisibleWords, setModalVisibleWords] = useState(false)
     const [modalVisibleCategories, setModalVisibleCategories] = useState(false)
 
+    async function refreshData() {
+        const { categories, words } = await loadData();
+        setCategories(categories);
+        setWords(words);
+    }
 
     useEffect(() => {
         (async () => {
             await initDB();
-            const { categories, words } = await loadData()
-            setCategories(categories)
-            setWords(words)
+            await refreshData();
         })();
     }, []);
 
@@ -42,7 +45,7 @@ export default function Index() {
                 />
 
             </SafeAreaView>
-            <AddItemModal></AddItemModal>
+            <AddItemModal onItemAdded={refreshData}></AddItemModal>
         </SafeAreaProvider>
     );
 }
